@@ -6,6 +6,7 @@ import { SettingsTab } from "../shared/components/SettingsTab";
 import { SprintStatsTab } from "../shared/components/SprintStatsTab";
 import { TrendsTab } from "../shared/components/TrendsTab";
 import { SettingsProvider } from "../shared/context/SettingsContext";
+import { isDevHarness } from "../shared/devHarness";
 
 interface ReportDialogProps {
   origin: string;
@@ -26,11 +27,13 @@ export const ReportDialog = (props: ReportDialogProps) => {
           <Title order={4} fw={400} style={{ flexGrow: 1 }}>
             <span>{props.sprint} Reports</span>
           </Title>
-          <Tooltip label="Refresh data for current sprint">
-            <ActionIcon variant="subtle" onClick={() => queryClient.invalidateQueries()} aria-label="Refresh">
-              &#x21bb;
-            </ActionIcon>
-          </Tooltip>
+          {isDevHarness && (
+            <Tooltip label="Refresh data for current sprint">
+              <ActionIcon variant="subtle" onClick={() => queryClient.invalidateQueries()} aria-label="Refresh">
+                &#x21bb;
+              </ActionIcon>
+            </Tooltip>
+          )}
         </Group>
         <SettingsProvider key={`${props.collection}-${props.project}`} collection={props.collection} project={props.project}>
           <Tabs defaultValue="current-team">

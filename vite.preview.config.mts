@@ -16,7 +16,8 @@ const stripDevTools = (): Plugin => ({
 export default defineConfig({
   base: "./",
   define: {
-    __SANDBOX_PREVIEW__: "true"
+    __SANDBOX_PREVIEW__: "true",
+    __DEV_HARNESS__: "true"
   },
   plugins: [stripDevTools()],
   build: {

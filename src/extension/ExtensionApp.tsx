@@ -11,6 +11,7 @@ import { SprintStatsTab } from "../shared/components/SprintStatsTab";
 import { TrendsTab } from "../shared/components/TrendsTab";
 import { PlatformProvider } from "../shared/context/PlatformContext";
 import { SettingsProvider } from "../shared/context/SettingsContext";
+import { isDevHarness } from "../shared/devHarness";
 import { theme } from "../shared/styles/theme";
 import { ExtensionPlatformService } from "./ExtensionPlatformService";
 
@@ -218,11 +219,13 @@ export const ExtensionApp = () => {
               <Title order={3} fw={400} style={{ flexGrow: 1 }}>
                 <span>{context.sprint} Reports</span>
               </Title>
-              <Tooltip label="Refresh data for current sprint">
-                <ActionIcon variant="subtle" onClick={() => queryClient.invalidateQueries()} aria-label="Refresh">
-                  &#x21bb;
-                </ActionIcon>
-              </Tooltip>
+              {isDevHarness && (
+                <Tooltip label="Refresh data for current sprint">
+                  <ActionIcon variant="subtle" onClick={() => queryClient.invalidateQueries()} aria-label="Refresh">
+                    &#x21bb;
+                  </ActionIcon>
+                </Tooltip>
+              )}
             </div>
 
             <SettingsProvider key={`${context.collection}-${context.project}`} collection={context.collection} project={context.project}>

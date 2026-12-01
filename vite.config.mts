@@ -18,9 +18,11 @@ const banner = `
 // ==/UserScript==
 `.trim();
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, command }) => ({
   define: {
-    __SANDBOX_PREVIEW__: "false"
+    __SANDBOX_PREVIEW__: "false",
+    // Only the dev server serves index.html (the harness); `build` output is userscript-only.
+    __DEV_HARNESS__: String(command === "serve")
   },
   plugins: [
     // analyzer({ analyzerMode: "static" }),

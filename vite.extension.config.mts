@@ -2,6 +2,9 @@ import path from "node:path";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  define: {
+    __DEV_HARNESS__: "false"
+  },
   root: path.resolve(__dirname, "src/extension"),
   base: "./",
   build: {
