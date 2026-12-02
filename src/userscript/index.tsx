@@ -13,6 +13,8 @@ const shadowRoot = container.attachShadow({ mode: "open" });
 attachStyles(shadowRoot);
 
 const mountPoint = document.createElement("div");
+// Centre the rendered controls vertically so they line up with the ADO toolbar buttons beside them.
+mountPoint.style.cssText = "display: flex; align-items: center;";
 shadowRoot.appendChild(mountPoint);
 
 const root = ReactDOM.createRoot(mountPoint);

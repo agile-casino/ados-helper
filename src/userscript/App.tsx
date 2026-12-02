@@ -64,7 +64,7 @@ export const App = ({ host, portalTarget }: AppProps) => {
       <QueryClientProvider client={queryClient}>
         <PlatformProvider value={platformService}>
           <MantineProvider theme={shadowTheme} defaultColorScheme={colorScheme} getRootElement={() => host} cssVariablesSelector=":host">
-            <button type="button" onClick={() => setDialogOpen(!dialogOpen)} style={{ height: "32px", font: "inherit", margin: "auto 8px", background: "none", border: "1px solid rgb(234,234,234)" }}>
+            <button type="button" onClick={() => setDialogOpen(!dialogOpen)} style={{ height: "32px", font: "inherit", margin: "auto 8px", padding: "4px 12px 4px 0", background: "none", border: "1px solid rgb(234,234,234)" }}>
               Reports
             </button>
             <ReportDialog origin={origin} collection={collection} project={project} team={team} sprint={sprint} iterationPath={iterationPath} open={dialogOpen} onCloseClicked={() => setDialogOpen(!dialogOpen)} />
