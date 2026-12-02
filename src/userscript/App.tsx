@@ -10,6 +10,11 @@ import { ReportDialog } from "./ReportDialog";
 
 const platformService = new BrowserPlatformService();
 
+const isNavDark = () => {
+  const navMenu = document.querySelector(".project-navigation");
+  return navMenu !== null && getComputedStyle(navMenu).backgroundColor === "rgb(59, 58, 57)";
+};
+
 interface AppProps {
   /** Shadow host element; Mantine applies the colour scheme attribute and CSS variables here. */
   host: HTMLElement;
@@ -23,15 +28,19 @@ export const App = ({ host, portalTarget }: AppProps) => {
   const [origin, setOrigin] = useState(window.__ADO_ORIGIN__ || window.location.origin);
   const [dialogOpen, setDialogOpen] = useState(false);
 
-  let colorScheme = useColorScheme();
+  const systemColorScheme = useColorScheme();
 
-  const navMenu = document.querySelector(".project-navigation");
-  if (navMenu) {
-    const navMenuStyle = getComputedStyle(navMenu);
-    if (navMenuStyle.backgroundColor === "rgb(59, 58, 57)") {
-      colorScheme = "dark";
-    }
-  }
+  // ADO marks its dark theme on the project navigation bar. Watch it so a theme change applies without a re-render.
+  const [navIsDark, setNavIsDark] = useState(isNavDark);
+  useEffect(() => {
+    const update = () => setNavIsDark(isNavDark());
+    const observer = new MutationObserver(update);
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["style", "class"] });
+    update();
+    return () => observer.disconnect();
+  }, []);
+
+  const colorScheme = navIsDark ? "dark" : systemColorScheme;
 
   // Mantine's colour-scheme rules (e.g. tooltip backgrounds) are written as `[data-mantine-color-scheme] .class`.
   // Selectors inside a shadow root cannot match ancestors outside it, so the attribute set on the host is not
