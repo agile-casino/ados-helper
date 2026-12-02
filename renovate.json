@@ -1,35 +1,23 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
-  ],
+  "extends": ["config:recommended"],
   "minimumReleaseAge": "3 days",
-  "schedule": [
-    "every weekend"
-  ],
+  "schedule": ["every weekend"],
   "packageRules": [
     {
       "description": "All patch updates in one PR, automerged",
-      "matchUpdateTypes": [
-        "patch"
-      ],
+      "matchUpdateTypes": ["patch"],
       "groupName": "patch updates",
       "automerge": true
     },
     {
       "description": "Major updates stay one PR each, but only once a month",
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "schedule": [
-        "on the first day of the month"
-      ]
+      "matchUpdateTypes": ["major"],
+      "schedule": ["on the first day of the month"]
     }
   ],
   "vulnerabilityAlerts": {
-    "labels": [
-      "security"
-    ],
+    "labels": ["security"],
     "schedule": []
   }
 }
