@@ -7,13 +7,27 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [2.23.0] - 2026-12-02
+
 ### Added
 
-- Added a Trends tab to the report views. It explains the Say-Do Ratio and shows a line chart of the ratio for the selected sprint and the four sprints before it. Values use the same snapshot dates and formula as the Sprint Stats tab.
+- Added a Trends tab to the report views. It explains the Say-Do Ratio and shows a line chart of the ratio for the selected sprint and the five sprints before it. Values use the same snapshot dates and formula as the Sprint Stats tab.
+- Added a colour key to the Excel report, placed beside the tables, and a shared set of row highlight rules used across all outputs.
+- Added a Say-Do Ratio per team on the Multi-Team tab.
+- Added the PBI and point counts to the bubble tooltips.
+- The Trends tab now shows a sprint range in its combined header and has a collapsible Say-Do explanation.
+
+### Changed
+
+- The Current Team view shows the Say-Do Ratio instead of Achievement.
+- Completed Items and Points are replaced by a single Completed percentage.
+- Carried-over and pulled-in row highlights are more vivid.
+- Excel key column widths are set to four times the default, with a blank column between the table and its key.
 
 ### Fixed
 
 - Userscript: the UI now renders inside a shadow root, so Azure DevOps' global styles no longer override ours (fixes the dialog close button appearing top-left and unreadable button text). Mantine portals (menus, tooltips, selects) are routed into the shadow root.
+- Userscript: Mantine popup and accordion styles now render correctly inside the shadow root.
 
 ## [2.22.1] - 2026-09-10
 
