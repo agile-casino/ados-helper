@@ -36,8 +36,11 @@ export const App = ({ host, portalTarget }: AppProps) => {
   // Mantine's colour-scheme rules (e.g. tooltip backgrounds) are written as `[data-mantine-color-scheme] .class`.
   // Selectors inside a shadow root cannot match ancestors outside it, so the attribute set on the host is not
   // enough. Mirror it onto the portal root, which lives inside the shadow tree and contains every popup.
+  // `color-scheme` drives light-dark() in our CSS and the browser's default colours (e.g. links, form controls).
+  // Container styles reset it with `all: initial`, so set it on the mount point inside the shadow tree.
   useLayoutEffect(() => {
     portalTarget.setAttribute("data-mantine-color-scheme", colorScheme);
+    portalTarget.style.colorScheme = colorScheme;
   }, [portalTarget, colorScheme]);
 
   const onUrlChange = useCallback(() => {
@@ -63,8 +66,12 @@ export const App = ({ host, portalTarget }: AppProps) => {
     return (
       <QueryClientProvider client={queryClient}>
         <PlatformProvider value={platformService}>
-          <MantineProvider theme={shadowTheme} defaultColorScheme={colorScheme} getRootElement={() => host} cssVariablesSelector=":host">
-            <button type="button" onClick={() => setDialogOpen(!dialogOpen)} style={{ height: "32px", font: "inherit", margin: "auto 8px", padding: "4px 12px 4px 0", background: "none", border: "1px solid rgb(234,234,234)" }}>
+          <MantineProvider theme={shadowTheme} forceColorScheme={colorScheme} getRootElement={() => host} cssVariablesSelector=":host">
+            <button
+              type="button"
+              onClick={() => setDialogOpen(!dialogOpen)}
+              style={{ height: "32px", font: "inherit", margin: "auto 8px", padding: "4px 12px 4px 0", background: "none", color: "var(--mantine-color-text)", border: "1px solid var(--mantine-color-default-border)" }}
+            >
               Reports
             </button>
             <ReportDialog origin={origin} collection={collection} project={project} team={team} sprint={sprint} iterationPath={iterationPath} open={dialogOpen} onCloseClicked={() => setDialogOpen(!dialogOpen)} />
