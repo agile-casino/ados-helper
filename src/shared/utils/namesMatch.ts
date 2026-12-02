@@ -51,7 +51,7 @@ function tokenize(s: string): string[] {
     .filter(Boolean);
 }
 
-export function parseName(name: string): ParsedName | null {
+function parseName(name: string): ParsedName | null {
   let clean = name.replace(/\s*<.*$/, "").trim();
   if (!clean) {
     return null;
@@ -67,7 +67,11 @@ export function parseName(name: string): ParsedName | null {
   if (tokens.length === 0) {
     return null;
   }
-  return { first: tokens[0]!, last: tokens.length > 1 ? tokens[tokens.length - 1]! : null };
+  const [first, ...rest] = tokens;
+  if (first === undefined) {
+    return null;
+  }
+  return { first, last: rest[rest.length - 1] ?? null };
 }
 
 function editDistanceAtMostOne(a: string, b: string): boolean {

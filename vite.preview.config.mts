@@ -5,9 +5,7 @@ import { defineConfig, type Plugin } from "vite";
 const stripDevTools = (): Plugin => ({
   name: "strip-dev-tools",
   transformIndexHtml(html) {
-    return html
-      .replace(/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/eruda"><\/script>\s*/, "")
-      .replace(/<script>eruda\.init\(\);<\/script>\s*/, "");
+    return html.replace(/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/eruda"><\/script>\s*/, "").replace(/<script>eruda\.init\(\);<\/script>\s*/, "");
   }
 });
 

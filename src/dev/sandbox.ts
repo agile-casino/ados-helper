@@ -1139,7 +1139,7 @@ window.addEventListener("DOMContentLoaded", () => {
   sidebarTitle.style.backgroundImage = "linear-gradient(90deg, #ff79c6, #8be9fd)";
   sidebarTitle.style.webkitBackgroundClip = "text";
   sidebarTitle.style.webkitTextFillColor = "transparent";
-  sidebarTitle.innerText = "Developer Console";
+  sidebarTitle.textContent = "Developer Console";
   sidebar.appendChild(sidebarTitle);
 
   // Theme Toggle
@@ -1380,7 +1380,7 @@ window.addEventListener("DOMContentLoaded", () => {
     state.saveState();
 
     const sprintDisplay = document.getElementById("header-sprint-display");
-    if (sprintDisplay) sprintDisplay.innerText = spr;
+    if (sprintDisplay) sprintDisplay.textContent = spr;
 
     syncUrl();
   });
@@ -1392,7 +1392,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     const desc = document.getElementById("scenario-desc");
     if (desc) {
-      desc.innerText = val === "error" ? "All requests will fail with a 500 status code." : (SCENARIOS as Record<string, { name: string; description: string; data: Record<string, MockWorkItem[]> }>)[val]?.description || "";
+      desc.textContent = val === "error" ? "All requests will fail with a 500 status code." : (SCENARIOS as Record<string, { name: string; description: string; data: Record<string, MockWorkItem[]> }>)[val]?.description || "";
     }
 
     updateDataEditorUI();
