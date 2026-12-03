@@ -79,7 +79,16 @@ export const App = ({ host, portalTarget }: AppProps) => {
             <button
               type="button"
               onClick={() => setDialogOpen(!dialogOpen)}
-              style={{ height: "32px", font: "inherit", margin: "auto 8px", padding: "4px 12px 4px 0", background: "none", color: "var(--mantine-color-text)", border: "1px solid var(--mantine-color-default-border)" }}
+              style={{
+                height: "32px",
+                color: navIsDark ? "rgba(255, 255, 255, 0.85)" : "rgba(0, 0, 0, 0.55)",
+                fontSize: "14px",
+                margin: "auto 8px auto 0px",
+                background: "none",
+                backgroundColor: dialogOpen ? "rgb(192, 192, 192)" : "none",
+                border: "1px solid var(--mantine-color-default-border)",
+                borderColor: "rgb(234, 234, 234)"
+              }}
             >
               Reports
             </button>
