@@ -7,6 +7,19 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [2.23.1] - 2026-12-03
+
+### Changed
+
+- Updated dependencies, including TanStack Query to 5.108.4 and the Tauri updater plugin to 2.14.1.
+
+### Fixed
+
+- Userscript: the Reports button now follows Azure DevOps theme changes live, without a page reload.
+- Userscript: the Reports button and its dialog use the Azure DevOps colour scheme. The button is vertically centred beside the toolbar buttons and highlights while the dialog is open.
+- Userscript: the browser's default colours for links and form controls follow the active theme.
+- Links in report tables use theme-aware colours in light and dark mode.
+
 ## [2.23.0] - 2026-12-02
 
 ### Added
