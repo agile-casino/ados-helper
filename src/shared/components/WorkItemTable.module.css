@@ -6,6 +6,10 @@
     margin-bottom: 0.25em;
   }
 
+  a {
+    color: light-dark(var(--mantine-color-fluent-7), var(--mantine-color-fluent-3));
+  }
+
   table {
     th {
       padding: 0.3em 0.5em;
